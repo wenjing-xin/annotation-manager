@@ -69,10 +69,19 @@ const description = computed(() => {
   }
   return '将移除这个字段定义。'
 })
+
+const visible = computed({
+  get: () => true,
+  set: (value: boolean) => {
+    if (!value) {
+      emit('close')
+    }
+  },
+})
 </script>
 
 <template>
-  <VModal :title="title" :width="720" @close="emit('close')">
+  <VModal v-model:visible="visible" :title="title" :width="720">
     <div class="remove-preview">
       <p class="remove-preview__lead">{{ description }}</p>
 
@@ -116,73 +125,75 @@ const description = computed(() => {
     <template #footer>
       <VSpace>
         <VButton @click="emit('close')">取消</VButton>
-        <VButton type="danger" :loading="deleting" @click="emit('confirm', false)">直接移除</VButton>
-        <VButton type="secondary" :loading="deleting" @click="emit('confirm', true)">下载备份并移除</VButton>
+        <VButton color="danger" :loading="deleting" @click="emit('confirm', false)">直接移除</VButton>
+        <VButton color="neutral" :loading="deleting" @click="emit('confirm', true)">下载备份并移除</VButton>
       </VSpace>
     </template>
   </VModal>
 </template>
 
 <style scoped>
-.remove-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+@layer halo-plugins.annotation-manager {
+  .remove-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
 
-.remove-preview__lead {
-  margin: 0;
-  color: #111827;
-  font-size: 14px;
-  line-height: 22px;
-}
+  .remove-preview__lead {
+    margin: 0;
+    color: var(--ui-color-foreground);
+    font-size: 14px;
+    line-height: 22px;
+  }
 
-.remove-preview__summary {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: #f9fafb;
-  padding: 12px;
-}
+  .remove-preview__summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-color-surface-subtle);
+    padding: 12px;
+  }
 
-.remove-preview__summary div,
-.remove-preview__notice {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
+  .remove-preview__summary div,
+  .remove-preview__notice {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
 
-.remove-preview__summary span,
-.remove-preview__notice span,
-.remove-preview__backup {
-  color: #6b7280;
-  font-size: 13px;
-  line-height: 20px;
-}
+  .remove-preview__summary span,
+  .remove-preview__notice span,
+  .remove-preview__backup {
+    color: var(--ui-color-foreground-muted);
+    font-size: 13px;
+    line-height: 20px;
+  }
 
-.remove-preview__summary strong,
-.remove-preview__notice strong {
-  overflow-wrap: anywhere;
-  color: #374151;
-  font-size: 13px;
-  line-height: 20px;
-}
+  .remove-preview__summary strong,
+  .remove-preview__notice strong {
+    overflow-wrap: anywhere;
+    color: var(--ui-color-foreground-secondary);
+    font-size: 13px;
+    line-height: 20px;
+  }
 
-.remove-preview__notice {
-  border: 1px solid #fed7aa;
-  border-radius: 8px;
-  background: #fff7ed;
-  padding: 12px;
-}
+  .remove-preview__notice {
+    border: 1px solid var(--ui-color-warning);
+    border-radius: var(--ui-radius);
+    background: var(--ui-color-warning-soft);
+    padding: 12px;
+  }
 
-.remove-preview__notice strong {
-  color: #9a3412;
-}
+  .remove-preview__notice strong {
+    color: var(--ui-color-warning-strong);
+  }
 
-.remove-preview__backup {
-  margin: 0;
+  .remove-preview__backup {
+    margin: 0;
+  }
 }
 </style>

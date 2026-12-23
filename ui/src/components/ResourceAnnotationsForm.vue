@@ -613,7 +613,7 @@ function containsDynamicApiUrl(value: unknown): boolean {
           v-permission="['plugin:annotation-manager:metadata:manage']"
           class="resource-save-button"
           size="xs"
-          type="primary"
+          color="primary"
           :loading="saving"
           @click="save"
         >
@@ -674,9 +674,9 @@ function containsDynamicApiUrl(value: unknown): boolean {
           >
             <div class="annotation-source-section__header">
               <div class="tag-row">
-                <VTag class="vtag" rounded>{{ section.label }}</VTag>
-                <VTag class="vtag" rounded>{{ section.sourceType }}</VTag>
-                <VTag class="vtag" rounded>{{ section.items.length }} 个定义</VTag>
+                <VTag color="neutral" variant="soft" size="sm" rounded>{{ section.label }}</VTag>
+                <VTag color="neutral" variant="soft" size="sm" rounded>{{ section.sourceType }}</VTag>
+                <VTag color="neutral" variant="soft" size="sm" rounded>{{ section.items.length }} 个定义</VTag>
               </div>
               <button
                 v-if="canRemoveSectionConflicts(section)"
@@ -691,7 +691,7 @@ function containsDynamicApiUrl(value: unknown): boolean {
             </div>
             <div v-if="canRemoveSectionConflicts(section)" class="annotation-section-notice">
               <VStatusDot
-                state="warning"
+                color="warning"
                 :text="`将预览 ${sectionConflictingSettingNames(section).length} 个重复 AnnotationSetting，涉及 ${sectionConflictFieldCount(section)} 个冲突字段`"
               />
               <span v-if="sectionNormalFieldCount(section)">
@@ -714,19 +714,20 @@ function containsDynamicApiUrl(value: unknown): boolean {
 
               <div class="annotation-setting-governance">
                 <div class="tag-row">
-                  <VTag class="vtag" rounded>{{ settingSourceLabel(item.setting) }}</VTag>
+                  <VTag color="neutral" variant="soft" size="sm" rounded>{{ settingSourceLabel(item.setting) }}</VTag>
                   <VTag
                     v-if="item.hasConflict"
-                    class="vtag vtag--warning"
-                    theme="danger"
+                    color="warning"
+                    variant="soft"
+                    size="sm"
                     rounded
                   >
                     冲突
                   </VTag>
-                  <VTag v-if="item.setting.effective" class="vtag vtag--success" theme="secondary" rounded>
+                  <VTag v-if="item.setting.effective" color="success" variant="soft" size="sm" rounded>
                     有效
                   </VTag>
-                  <VTag v-else class="vtag" rounded>未生效</VTag>
+                  <VTag v-else color="neutral" variant="soft" size="sm" rounded>未生效</VTag>
                 </div>
                 <span>{{ item.setting.name }}</span>
               </div>
@@ -742,13 +743,14 @@ function containsDynamicApiUrl(value: unknown): boolean {
                   <code>{{ field.annotationKey }}</code>
                   <VTag
                     v-if="fieldHasActionableConflict(item.setting, field)"
-                    class="vtag vtag--warning"
-                    theme="danger"
+                    color="warning"
+                    variant="soft"
+                    size="sm"
                     rounded
                   >
                     冲突
                   </VTag>
-                  <VTag v-else class="vtag" rounded>正常</VTag>
+                  <VTag v-else color="neutral" variant="soft" size="sm" rounded>正常</VTag>
                 </div>
               </div>
 
@@ -761,8 +763,8 @@ function containsDynamicApiUrl(value: unknown): boolean {
                 >
                   <div class="annotation-conflict-row__main">
                     <div class="tag-row">
-                      <VTag class="vtag vtag--warning" theme="danger" rounded>冲突字段</VTag>
-                      <VTag class="vtag" rounded>{{ fieldSourceLabel(field) }}</VTag>
+                      <VTag color="warning" variant="soft" size="sm" rounded>冲突字段</VTag>
+                      <VTag color="neutral" variant="soft" size="sm" rounded>{{ fieldSourceLabel(field) }}</VTag>
                     </div>
                     <strong>{{ field.label || field.annotationKey }}</strong>
                     <span>{{ field.annotationKey }}</span>
@@ -811,7 +813,7 @@ function containsDynamicApiUrl(value: unknown): boolean {
         </details>
 
         <div v-if="conflicts.length" class="conflict-summary-inline">
-          <VStatusDot state="warning" :text="`${conflicts.length} 个 annotation key 存在重复定义`" />
+          <VStatusDot color="warning" :text="`${conflicts.length} 个 annotation key 存在重复定义`" />
         </div>
       </template>
     </div>

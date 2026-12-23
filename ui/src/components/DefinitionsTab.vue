@@ -164,11 +164,11 @@ const filteredFields = computed(() => {
             <template #description>
               <div class="status-stack">
                 <VStatusDot
-                  :state="field.effective ? 'success' : 'default'"
+                  :color="field.effective ? 'success' : 'neutral'"
                   :text="field.effective ? '有效' : '未生效'"
                 />
                 <VStatusDot
-                  :state="field.duplicate ? 'warning' : 'success'"
+                  :color="field.duplicate ? 'warning' : 'success'"
                   :text="field.duplicate ? '重复' : '唯一'"
                 />
               </div>

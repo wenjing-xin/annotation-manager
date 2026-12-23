@@ -780,25 +780,25 @@ watch(
           </div>
           <p v-if="model.description" class="model-description">{{ model.description }}</p>
           <div class="model-tags">
-            <VTag v-if="model.sourceDisplayName || model.sourceName" class="vtag" rounded>
+            <VTag v-if="model.sourceDisplayName || model.sourceName" color="neutral" variant="soft" size="sm" rounded>
               {{ modelSourceLabel(model) }}
             </VTag>
           </div>
         </div>
         <div v-if="!isAnnotationSettingsModel" class="section-actions">
           <div class="tag-row">
-            <VTag class="vtag" theme="primary" rounded>字段 {{ modelFields.length }}</VTag>
-            <VTag class="vtag" theme="secondary" rounded>来源 {{ sourceGroups.length }}</VTag>
+            <VTag color="primary" variant="soft" size="sm" rounded>字段 {{ modelFields.length }}</VTag>
+            <VTag color="neutral" variant="soft" size="sm" rounded>来源 {{ sourceGroups.length }}</VTag>
             <VTag
-              class="vtag"
-              :class="{ 'vtag--warning': modelConflicts.length > 0, 'vtag--success': !modelConflicts.length }"
-              :theme="modelConflicts.length > 0 ? 'danger' : 'secondary'"
+              :color="modelConflicts.length > 0 ? 'warning' : 'neutral'"
+              variant="soft"
+              size="sm"
               rounded
             >
               冲突 {{ modelConflicts.length }}
             </VTag>
-            <VTag class="vtag" rounded>数据 {{ resources.length }}</VTag>
-            <VTag class="vtag" rounded>Key {{ values.length }}</VTag>
+            <VTag color="neutral" variant="soft" size="sm" rounded>数据 {{ resources.length }}</VTag>
+            <VTag color="neutral" variant="soft" size="sm" rounded>Key {{ values.length }}</VTag>
           </div>
           <VButton
             size="sm"
@@ -815,7 +815,7 @@ watch(
             v-tooltip="'使用可视化组件创建符合 Halo 元数据表单规则的 AnnotationSetting。'"
             class="custom-setting-create-button"
             size="sm"
-            type="primary"
+            color="primary"
             @click="openCreateCustomSettingModal"
           >
             新增表单定义
@@ -853,7 +853,7 @@ watch(
               v-permission="['plugin:annotation-manager:metadata:manage']"
               v-tooltip="'移除当前筛选视图中的旧定义，只处理已判定为重复旧定义的 AnnotationSetting。'"
               size="xs"
-              type="danger"
+              color="danger"
               :loading="deletingSetting"
               @click="emit('previewDelete', visibleAnnotationSettingDuplicateNames)"
             >
@@ -903,20 +903,21 @@ watch(
                     <span>{{ group.source }}</span>
                   </div>
                   <div class="tag-row">
-                    <VTag class="vtag" rounded>{{ group.settings.length }} 份定义</VTag>
-                    <VTag class="vtag" rounded>{{ group.fieldCount }} 字段</VTag>
+                    <VTag color="neutral" variant="soft" size="sm" rounded>{{ group.settings.length }} 份定义</VTag>
+                    <VTag color="neutral" variant="soft" size="sm" rounded>{{ group.fieldCount }} 字段</VTag>
                     <VTag
-                      class="vtag"
-                      :class="{ 'vtag--warning': group.duplicateSettingNames.length, 'vtag--success': !group.duplicateSettingNames.length }"
-                      :theme="group.duplicateSettingNames.length ? 'danger' : 'secondary'"
+                      :color="group.duplicateSettingNames.length ? 'warning' : 'neutral'"
+                      variant="soft"
+                      size="sm"
                       rounded
                     >
                       旧定义 {{ group.duplicateSettingNames.length }}
                     </VTag>
                     <VTag
                       v-if="group.fieldConflictCount"
-                      class="vtag vtag--warning"
-                      theme="danger"
+                      color="warning"
+                      variant="soft"
+                      size="sm"
                       rounded
                     >
                       字段冲突 {{ group.fieldConflictCount }}
@@ -926,7 +927,7 @@ watch(
                     v-if="group.duplicateSettingNames.length"
                     v-permission="['plugin:annotation-manager:metadata:manage']"
                     size="xs"
-                    type="danger"
+                    color="danger"
                     :loading="deletingSetting"
                     @click="emit('previewDelete', group.duplicateSettingNames)"
                   >
@@ -946,27 +947,28 @@ watch(
                         <strong>{{ setting.name }}</strong>
                         <VStatusDot
                           v-if="setting.duplicate"
-                          state="warning"
+                          color="warning"
                           text="重复旧定义"
                         />
-                        <VStatusDot v-else state="success" text="保留最新" />
+                        <VStatusDot v-else color="success" text="保留最新" />
                         <VStatusDot
                           v-if="setting.effective"
-                          state="success"
+                          color="success"
                           text="当前生效"
                         />
-                        <VStatusDot v-else state="default" text="未生效" />
+                        <VStatusDot v-else color="neutral" text="未生效" />
                       </div>
                       <span class="annotation-setting-row__meta">
                         {{ setting.creationTimestamp || '无创建时间' }}
                       </span>
                       <div class="annotation-setting-row__fields">
-                        <VTag class="vtag" rounded>schema {{ setting.formSchemaCount }}</VTag>
-                        <VTag class="vtag" rounded>{{ setting.fields.length }} 字段</VTag>
+                        <VTag color="neutral" variant="soft" size="sm" rounded>schema {{ setting.formSchemaCount }}</VTag>
+                        <VTag color="neutral" variant="soft" size="sm" rounded>{{ setting.fields.length }} 字段</VTag>
                         <VTag
                           v-if="setting.fieldConflictCount"
-                          class="vtag vtag--warning"
-                          theme="danger"
+                          color="warning"
+                          variant="soft"
+                          size="sm"
                           rounded
                         >
                           冲突字段 {{ setting.fieldConflictCount }}
@@ -1023,7 +1025,7 @@ watch(
                         v-if="isCustomSettingGroup(group)"
                         v-permission="['plugin:annotation-manager:metadata:manage']"
                         size="xs"
-                        type="danger"
+                        color="danger"
                         :loading="deletingSetting"
                         @click="emit('deleteCustomSetting', setting.name)"
                       >
@@ -1033,7 +1035,7 @@ watch(
                         v-else-if="setting.duplicate"
                         v-permission="['plugin:annotation-manager:metadata:manage']"
                         size="xs"
-                        type="danger"
+                        color="danger"
                         :loading="deletingSetting"
                         @click="emit('previewDelete', [setting.name])"
                       >
@@ -1083,10 +1085,10 @@ watch(
                   <small>{{ resourceMetadataCount(resource) }} 个元数据</small>
                   <VStatusDot
                     v-if="resourceConflictCount(resource)"
-                    state="warning"
+                    color="warning"
                     :text="`${resourceConflictCount(resource)} 个冲突`"
                   />
-                  <VStatusDot v-else state="success" text="无冲突" />
+                  <VStatusDot v-else color="success" text="无冲突" />
                 </span>
               </button>
             </div>

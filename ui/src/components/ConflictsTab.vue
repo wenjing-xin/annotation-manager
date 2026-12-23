@@ -108,7 +108,7 @@ const filteredConflicts = computed(() => {
                   <span>{{ definition.annotationSettingName }}</span>
                   <span>{{ sourceLabel(definition) }}</span>
                   <VStatusDot
-                    :state="definition.effective ? 'success' : 'default'"
+                    :color="definition.effective ? 'success' : 'neutral'"
                     :text="definition.effective ? '有效' : '未生效'"
                   />
                 </div>
@@ -120,7 +120,7 @@ const filteredConflicts = computed(() => {
           <VButton
             v-permission="['plugin:annotation-manager:metadata:manage']"
             size="sm"
-            type="danger"
+            color="danger"
             :disabled="!conflict.definitions?.[0]?.annotationSettingName"
             :loading="deletingSetting"
             @click="emit('previewDelete', conflict.definitions?.[0]?.annotationSettingName || '')"

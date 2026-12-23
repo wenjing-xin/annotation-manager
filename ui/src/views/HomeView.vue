@@ -726,7 +726,7 @@ onMounted(loadAll)
       <input v-model="valueConfirmation" :placeholder="valuePreview.annotationKey" />
       <VButton
         v-permission="['plugin:annotation-manager:metadata:manage']"
-        type="danger"
+        color="danger"
         :loading="cleaningValues"
         @click="confirmCleanupValues"
       >

@@ -14,6 +14,14 @@ const emit = defineEmits<{
 }>()
 
 const backupJson = computed(() => JSON.stringify(props.backup, null, 2))
+const visible = computed({
+  get: () => true,
+  set: (value: boolean) => {
+    if (!value) {
+      emit('close')
+    }
+  },
+})
 
 function downloadBackup() {
   if (!props.backup) {
@@ -30,12 +38,12 @@ function downloadBackup() {
 </script>
 
 <template>
-  <VModal title="备份 JSON" :width="760" @close="emit('close')">
+  <VModal v-model:visible="visible" title="备份 JSON" :width="760">
     <pre class="backup-json">{{ backupJson }}</pre>
     <template #footer>
       <VSpace>
         <VButton @click="emit('close')">关闭</VButton>
-        <VButton type="secondary" @click="downloadBackup">
+        <VButton color="neutral" @click="downloadBackup">
           <template #icon>
             <IconDownloadLine />
           </template>

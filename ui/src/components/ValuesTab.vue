@@ -54,7 +54,7 @@ const confirmationModel = computed({
             v-permission="['plugin:annotation-manager:metadata:manage']"
             :disabled="!usage?.resourcesWithKey"
             :loading="scanning"
-            type="secondary"
+            color="neutral"
             @click="emit('previewCleanup')"
           >
             生成清理预览
@@ -98,7 +98,7 @@ const confirmationModel = computed({
       <input v-model="confirmationModel" :placeholder="preview.annotationKey" />
       <VButton
         v-permission="['plugin:annotation-manager:metadata:manage']"
-        type="danger"
+        color="danger"
         :loading="cleaning"
         @click="emit('confirmCleanup')"
       >

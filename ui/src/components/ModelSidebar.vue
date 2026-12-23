@@ -49,20 +49,20 @@ const filteredModels = computed(() => {
           <span class="model-item__description">{{ model.description || '暂无描述' }}</span>
         </span>
         <span class="model-item__meta">
-          <VTag class="vtag" theme="secondary" rounded>{{ sourceTypeLabel(model.sourceType) }}</VTag>
-          <VTag v-if="model.special === 'annotation-settings'" class="vtag vtag--warning" theme="danger" rounded>
+          <VTag color="neutral" variant="soft" size="sm" rounded>{{ sourceTypeLabel(model.sourceType) }}</VTag>
+          <VTag v-if="model.special === 'annotation-settings'" color="warning" variant="soft" size="sm" rounded>
             置顶
           </VTag>
-          <VTag v-if="model.sourceDisplayName || model.sourceName" class="vtag" rounded>
+          <VTag v-if="model.sourceDisplayName || model.sourceName" color="neutral" variant="soft" size="sm" rounded>
             {{ model.sourceDisplayName || model.sourceName }}
           </VTag>
-          <VTag class="vtag" rounded>{{ model.fieldCount }} 字段</VTag>
+          <VTag color="neutral" variant="soft" size="sm" rounded>{{ model.fieldCount }} 字段</VTag>
           <VStatusDot
             v-if="model.conflictCount"
-            state="warning"
+            color="warning"
             :text="`${model.conflictCount} 冲突`"
           />
-          <VStatusDot v-else state="success" text="无冲突" />
+          <VStatusDot v-else color="success" text="无冲突" />
         </span>
       </button>
     </div>

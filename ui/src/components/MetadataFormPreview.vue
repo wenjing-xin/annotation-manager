@@ -81,10 +81,10 @@ function sampleValue(usage?: AnnotationValueUsageVo) {
       <div class="governance-field__form">
         <div class="form-field__label">
           <strong>{{ field.label || field.annotationKey }}</strong>
-          <VTag class="vtag" theme="secondary" rounded>{{ field.inputType || 'input' }}</VTag>
-          <VTag v-if="isConflict(field)" class="vtag vtag--warning" theme="danger" rounded>重复</VTag>
-          <VTag v-if="field.effective" class="vtag vtag--success" theme="secondary" rounded>有效</VTag>
-          <VTag v-else class="vtag" rounded>未生效</VTag>
+          <VTag color="neutral" variant="soft" size="sm" rounded>{{ field.inputType || 'input' }}</VTag>
+          <VTag v-if="isConflict(field)" color="warning" variant="soft" size="sm" rounded>重复</VTag>
+          <VTag v-if="field.effective" color="success" variant="soft" size="sm" rounded>有效</VTag>
+          <VTag v-else color="neutral" variant="soft" size="sm" rounded>未生效</VTag>
         </div>
         <div class="form-field__control">
           <span>{{ field.annotationKey }}</span>
@@ -103,11 +103,11 @@ function sampleValue(usage?: AnnotationValueUsageVo) {
         </div>
         <div class="field-status-row">
           <VStatusDot
-            :state="isConflict(field) ? 'warning' : 'success'"
+            :color="isConflict(field) ? 'warning' : 'success'"
             :text="isConflict(field) ? '与其他定义冲突' : '未发现重复定义'"
           />
           <VStatusDot
-            :state="valueUsage(field)?.resourcesWithKey ? 'success' : 'default'"
+            :color="valueUsage(field)?.resourcesWithKey ? 'success' : 'neutral'"
             :text="
               valueUsage(field)?.resourcesWithKey
                 ? `${valueUsage(field)?.resourcesWithKey || 0} 个资源有值`
@@ -124,7 +124,7 @@ function sampleValue(usage?: AnnotationValueUsageVo) {
             v-if="isConflict(field)"
             v-permission="['plugin:annotation-manager:metadata:manage']"
             size="sm"
-            type="danger"
+            color="danger"
             :loading="deletingSetting"
             @click="emit('previewDelete', field.annotationSettingName || '')"
           >
@@ -137,7 +137,7 @@ function sampleValue(usage?: AnnotationValueUsageVo) {
             v-if="valueUsage(field)"
             v-permission="['plugin:annotation-manager:metadata:manage']"
             size="sm"
-            type="secondary"
+            color="neutral"
             :disabled="!supportsValueCleanup || !valueUsage(field)?.resourcesWithKey"
             :loading="cleaningValues || valueLoading"
             @click="emit('previewCleanup', field.annotationKey || '')"
@@ -162,7 +162,7 @@ function sampleValue(usage?: AnnotationValueUsageVo) {
         <VButton
           v-permission="['plugin:annotation-manager:metadata:manage']"
           size="sm"
-          type="danger"
+          color="danger"
           :disabled="!supportsValueCleanup || !usage.resourcesWithKey"
           :loading="cleaningValues || valueLoading"
           @click="emit('previewCleanup', usage.annotationKey || '')"

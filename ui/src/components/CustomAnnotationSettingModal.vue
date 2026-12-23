@@ -58,6 +58,14 @@ const fieldItemLabels = [{ type: 'text', label: '$value.label' }]
 const optionItemLabels = [{ type: 'text', label: '$value.label' }]
 const modalTitle = computed(() => props.editing ? '编辑元数据表单定义' : '新增元数据表单定义')
 const submitText = computed(() => props.editing ? '保存定义' : '创建定义')
+const visible = computed({
+  get: () => true,
+  set: (value: boolean) => {
+    if (!value) {
+      emit('close')
+    }
+  },
+})
 
 watch(
   targetOptions,
@@ -196,7 +204,7 @@ function previewFieldSchema(field: CustomAnnotationFieldDraft, index: number) {
 </script>
 
 <template>
-  <VModal :title="modalTitle" :width="920" @close="emit('close')">
+  <VModal v-model:visible="visible" :title="modalTitle" :width="920">
     <div class="custom-setting-builder">
       <div class="custom-setting-builder__header">
         <div class="custom-setting-builder__header-cell">
@@ -236,7 +244,7 @@ function previewFieldSchema(field: CustomAnnotationFieldDraft, index: number) {
         <div class="custom-setting-builder__editor">
           <div class="custom-setting-builder__section-title">
             <strong>可视化字段</strong>
-            <VTag class="vtag" rounded>{{ fields.length }} 字段</VTag>
+            <VTag color="neutral" variant="soft" size="sm" rounded>{{ fields.length }} 字段</VTag>
           </div>
 
           <FormKit
@@ -280,7 +288,7 @@ function previewFieldSchema(field: CustomAnnotationFieldDraft, index: number) {
         <div class="custom-setting-builder__preview">
           <div class="custom-setting-builder__section-title">
             <strong>表单预览</strong>
-            <VTag class="vtag" rounded>{{ formSchema.length }} 字段</VTag>
+            <VTag color="neutral" variant="soft" size="sm" rounded>{{ formSchema.length }} 字段</VTag>
           </div>
           <FormKit v-model="previewValues" type="form" :actions="false" :preserve="true">
             <FormKitSchema :schema="previewSchema" :data="{ formData: {} }" />
@@ -301,7 +309,7 @@ function previewFieldSchema(field: CustomAnnotationFieldDraft, index: number) {
         <VButton @click="emit('close')">取消</VButton>
         <VButton
           v-permission="['plugin:annotation-manager:metadata:manage']"
-          type="primary"
+          color="primary"
           :loading="saving"
           :disabled="!canSubmit"
           @click="submit"
